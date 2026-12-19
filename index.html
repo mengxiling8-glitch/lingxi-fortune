@@ -6,61 +6,70 @@
 <title>灵犀命理 · 海外华人命理报告</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"Noto Serif SC","Songti SC",serif;background:#14100c;color:#e8dcc4;line-height:1.7}
-  header{text-align:center;padding:64px 20px 40px;background:radial-gradient(ellipse at top,#3a2a16 0%,#14100c 70%)}
-  header h1{font-size:44px;letter-spacing:12px;color:#d4af37;font-weight:600}
-  header p{margin-top:14px;color:#b8a888;font-size:16px;letter-spacing:2px}
-  .badge{display:inline-block;margin-top:18px;border:1px solid #d4af37;color:#d4af37;padding:4px 16px;border-radius:20px;font-size:13px;letter-spacing:2px}
-  section{max-width:960px;margin:0 auto;padding:40px 20px}
-  h2{text-align:center;font-size:26px;letter-spacing:6px;color:#d4af37;margin-bottom:30px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-  .card{background:#1e1811;border:1px solid #3a2f1e;border-radius:12px;padding:26px 22px;text-align:center}
-  .card h3{font-size:19px;color:#f0e2c0;margin-bottom:10px;letter-spacing:2px}
-  .card p{font-size:14px;color:#b8a888;min-height:66px}
-  .price{font-size:30px;color:#d4af37;margin:12px 0}
-  .price small{font-size:14px;color:#b8a888}
-  .btn{display:inline-block;background:#d4af37;color:#14100c;padding:10px 30px;border-radius:24px;text-decoration:none;font-weight:600;letter-spacing:2px}
-  .btn:hover{background:#e6c65a}
+  body{font-family:"Noto Serif SC","Songti SC",serif;background:#f7f0e1;color:#3a2a1a;line-height:1.7}
+  header{text-align:center;padding:60px 20px 44px;background:linear-gradient(180deg,#a31f1f 0%,#8c1a1a 100%);color:#f7e8c8;position:relative}
+  header:before,header:after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#d4af37 0 14px,transparent 14px 28px)}
+  header:before{top:0}header:after{bottom:0}
+  .seal{display:inline-block;border:2px solid #d4af37;color:#d4af37;border-radius:6px;padding:2px 12px;font-size:13px;letter-spacing:4px;margin-bottom:16px}
+  header h1{font-size:46px;letter-spacing:14px;color:#f7e8c8;font-weight:700}
+  header p{margin-top:14px;color:#ecd9ac;font-size:16px;letter-spacing:3px}
+  section{max-width:980px;margin:0 auto;padding:44px 20px 8px}
+  h2{text-align:center;font-size:26px;letter-spacing:8px;color:#a31f1f;margin-bottom:8px}
+  .sub{text-align:center;color:#8a7350;font-size:14px;margin-bottom:28px;letter-spacing:2px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
+  .card{background:#fffaf0;border:1px solid #e3d3ae;border-top:4px solid #a31f1f;border-radius:10px;padding:26px 22px;text-align:center;box-shadow:0 2px 10px rgba(120,80,20,.08)}
+  .card.gold{border-top-color:#d4af37}
+  .icon{font-size:34px;margin-bottom:8px}
+  .card h3{font-size:19px;color:#5a3a14;margin-bottom:10px;letter-spacing:2px}
+  .card p{font-size:14px;color:#8a7350;min-height:66px}
+  .price{font-size:30px;color:#a31f1f;margin:12px 0;font-weight:700}
+  .btn{display:inline-block;background:#a31f1f;color:#f7e8c8;padding:10px 30px;border-radius:24px;text-decoration:none;font-weight:600;letter-spacing:2px}
+  .btn:hover{background:#8c1a1a}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
-  .step{background:#1e1811;border:1px solid #3a2f1e;border-radius:12px;padding:24px}
-  .step b{color:#d4af37;font-size:22px;display:block;margin-bottom:8px}
-  .faq p{margin-bottom:16px;color:#cfc0a0;font-size:15px}
-  .faq b{color:#f0e2c0}
-  footer{text-align:center;padding:36px 20px;color:#8a7c60;font-size:13px;border-top:1px solid #3a2f1e}
-  .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 22px;border-radius:28px;text-decoration:none;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+  .step{background:#fffaf0;border:1px solid #e3d3ae;border-radius:10px;padding:24px}
+  .step b{color:#a31f1f;font-size:22px;display:block;margin-bottom:8px}
+  .faq p{margin-bottom:16px;color:#5a4a30;font-size:15px}
+  .faq b{color:#a31f1f}
+  footer{text-align:center;padding:36px 20px;color:#a08a64;font-size:13px;border-top:1px solid #e3d3ae;margin-top:40px}
+  .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 22px;border-radius:28px;text-decoration:none;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 <header>
+  <div class="seal">海外华人 · 中文命理</div>
   <h1>灵犀命理</h1>
   <p>八字详批 · 年度运势 · 宝宝取名 · 姻缘合盘</p>
-  <span class="badge">专为海外华人 · 中文报告 · 线上交付</span>
 </header>
 
 <section>
-  <h2>命理报告</h2>
+  <h2>命 理 报 告</h2>
+  <p class="sub">线上订购 · 24 小时内 PDF 交付</p>
   <div class="grid">
     <div class="card">
+      <div class="icon">☯</div>
       <h3>八字详批报告</h3>
-      <p>性格天赋、财运事业、婚姻感情、健康提示，一份完整 PDF 报告，附未来十年大运走势。</p>
+      <p>性格天赋、财运事业、婚姻感情、健康提示，附未来十年大运走势。</p>
       <div class="price">$19</div>
       <a class="btn" href="#order">立即测算</a>
     </div>
     <div class="card">
+      <div class="icon">🧧</div>
       <h3>2027 年度运势</h3>
-      <p>逐月运势详解：财运、事业、感情、健康，附每月注意事项与开运建议。</p>
+      <p>逐月运势详解：财运、事业、感情、健康，附每月开运建议。</p>
       <div class="price">$15</div>
       <a class="btn" href="#order">立即测算</a>
     </div>
     <div class="card">
+      <div class="icon">👶</div>
       <h3>宝宝取名报告</h3>
-      <p>结合宝宝八字五行喜忌，精选 10 个好名，附每个名字的寓意与五行分析。</p>
+      <p>结合宝宝八字五行喜忌，精选 10 个好名，附寓意与五行分析。</p>
       <div class="price">$25</div>
       <a class="btn" href="#order">立即测算</a>
     </div>
     <div class="card">
+      <div class="icon">💞</div>
       <h3>姻缘合盘报告</h3>
-      <p>两个人八字合不合？性格互补、财运共振、相处建议，一份报告说清楚。</p>
+      <p>两个人八字合不合？性格互补、财运共振、相处建议一份说清。</p>
       <div class="price">$25</div>
       <a class="btn" href="#order">立即测算</a>
     </div>
@@ -68,23 +77,60 @@
 </section>
 
 <section>
-  <h2>如何订购</h2>
+  <h2>转 运 吉 祥 物</h2>
+  <p class="sub">开光祈福 · 数字交付 · 付款即发</p>
+  <div class="grid">
+    <div class="card gold">
+      <div class="icon">🪬</div>
+      <h3>开光护身符（数字版）</h3>
+      <p>大师开光平安符高清图 + 专属祈福文，可设为手机壁纸随身携带。</p>
+      <div class="price">$9</div>
+      <a class="btn" href="#order">请符回家</a>
+    </div>
+    <div class="card gold">
+      <div class="icon">🐉</div>
+      <h3>转运吉祥物壁纸包</h3>
+      <p>貔貅、麒麟、锦鲤等 12 款转运壁纸，按您的五行喜忌精选搭配。</p>
+      <div class="price">$12</div>
+      <a class="btn" href="#order">立即获取</a>
+    </div>
+    <div class="card gold">
+      <div class="icon">🔮</div>
+      <h3>本命年化太岁套装</h3>
+      <p>化太岁符 + 本命年注意事项报告 + 每月祈福提醒，平安过本命年。</p>
+      <div class="price">$19</div>
+      <a class="btn" href="#order">立即获取</a>
+    </div>
+    <div class="card gold">
+      <div class="icon">💰</div>
+      <h3>招财进宝祈福包</h3>
+      <p>招财符 + 财位布置指南 + 开业/乔迁吉日查询，生意人必备。</p>
+      <div class="price">$15</div>
+      <a class="btn" href="#order">立即获取</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>如 何 订 购</h2>
+  <p class="sub">&nbsp;</p>
   <div class="steps">
-    <div class="step"><b>①</b>选择报告，在线付款</div>
+    <div class="step"><b>①</b>选择报告或吉祥物，在线付款</div>
     <div class="step"><b>②</b>填写出生年月日时（农历/公历均可）</div>
-    <div class="step"><b>③</b>24 小时内报告 PDF 发到您的邮箱 / WhatsApp</div>
+    <div class="step"><b>③</b>报告 PDF / 吉祥物发到您的邮箱或 WhatsApp</div>
   </div>
 </section>
 
 <section class="faq" id="order">
-  <h2>常见问题</h2>
-  <p><b>不知道准确出生时辰怎么办？</b><br>可以只填年月日，我们会按三柱排盘并在报告中注明；知道大概时段（上午/下午/晚上）也可以备注。</p>
-  <p><b>报告多久能收到？</b><br>付款后 24 小时内发送到您留下的邮箱或 WhatsApp，节假日顺延。</p>
+  <h2>常 见 问 题</h2>
+  <p class="sub">&nbsp;</p>
+  <p><b>不知道准确出生时辰怎么办？</b><br>可以只填年月日，我们按三柱排盘并在报告中注明；知道大概时段也可以备注。</p>
+  <p><b>多久能收到？</b><br>吉祥物付款即发；命理报告 24 小时内发送到邮箱或 WhatsApp。</p>
   <p><b>可以先咨询再买吗？</b><br>可以，点右下角 WhatsApp 按钮直接和我们聊。</p>
 </section>
 
 <footer>
-  灵犀命理 · 报告内容仅供娱乐参考，不构成任何决策建议<br>
+  灵犀命理（店名暂定）· 报告与吉祥物内容仅供娱乐参考，不构成任何决策建议<br>
   © 2026 灵犀命理
 </footer>
 
