@@ -6,7 +6,7 @@
 <title>福星堂 · 海外华人命理报告</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:"Noto Serif SC","Songti SC",serif;background:#f7f0e1;color:#3a2a1a;line-height:1.7}
+  body{font-family:"Noto Serif SC","Songti SC",serif;background:#f7f0e1;color:#1a1a1a;font-weight:600;line-height:1.7}
   header{text-align:center;padding:60px 20px 44px;background:linear-gradient(180deg,#a31f1f 0%,#8c1a1a 100%);color:#f7e8c8;position:relative}
   header:before,header:after{content:"";position:absolute;left:0;right:0;height:6px;background:repeating-linear-gradient(90deg,#d4af37 0 14px,transparent 14px 28px)}
   header:before{top:0}header:after{bottom:0}
@@ -15,78 +15,85 @@
   header p{margin-top:14px;color:#ecd9ac;font-size:16px;letter-spacing:3px}
   section{max-width:980px;margin:0 auto;padding:44px 20px 8px}
   h2{text-align:center;font-size:26px;letter-spacing:8px;color:#a31f1f;margin-bottom:8px}
-  .sub{text-align:center;color:#8a7350;font-size:14px;margin-bottom:28px;letter-spacing:2px}
+  .sub{text-align:center;color:#1a1a1a;font-size:14px;margin-bottom:28px;letter-spacing:2px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
   .card{background:#fffaf0;border:1px solid #e3d3ae;border-top:4px solid #a31f1f;border-radius:10px;padding:26px 22px;text-align:center;box-shadow:0 2px 10px rgba(120,80,20,.08)}
   .card.gold{border-top-color:#d4af37}
   .icon{font-size:34px;margin-bottom:8px}
-  .card h3{font-size:19px;color:#5a3a14;margin-bottom:10px;letter-spacing:2px}
-  .card p{font-size:14px;color:#8a7350;min-height:66px}
+  .card h3{font-size:19px;color:#1a1a1a;margin-bottom:10px;letter-spacing:2px}
+  .card p{font-size:14px;color:#1a1a1a;min-height:66px}
   .price{font-size:30px;color:#a31f1f;margin:12px 0;font-weight:700}
   .btn{display:inline-block;background:#a31f1f;color:#f7e8c8;padding:10px 30px;border-radius:24px;text-decoration:none;font-weight:600;letter-spacing:2px}
   .btn:hover{background:#8c1a1a}
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
   .step{background:#fffaf0;border:1px solid #e3d3ae;border-radius:10px;padding:24px}
   .step b{color:#a31f1f;font-size:22px;display:block;margin-bottom:8px}
-  .faq p{margin-bottom:16px;color:#5a4a30;font-size:15px}
+  .faq p{margin-bottom:16px;color:#1a1a1a;font-size:15px}
   .faq b{color:#a31f1f}
-  footer{text-align:center;padding:36px 20px;color:#a08a64;font-size:13px;border-top:1px solid #e3d3ae;margin-top:40px}
+  footer{text-align:center;padding:36px 20px;color:#333333;font-size:13px;border-top:1px solid #e3d3ae;margin-top:40px}
   .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 22px;border-radius:28px;text-decoration:none;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.3)}
   .panel{background:#fffaf0;border:1px solid #e3d3ae;border-top:4px solid #d4af37;border-radius:10px;padding:26px 24px;box-shadow:0 2px 10px rgba(120,80,20,.08)}
-  .panel p{margin-bottom:10px;color:#5a4a30;font-size:15px}
+  .panel p{margin-bottom:10px;color:#1a1a1a;font-size:15px}
   .panel a{color:#a31f1f}
-  .note{font-size:13px;color:#a08a64}
+  .note{font-size:13px;color:#333333}
   .hl-top{text-align:center;margin-bottom:16px}
   .hl-date{font-size:24px;color:#a31f1f;font-weight:700;letter-spacing:2px}
-  .hl-lunar{font-size:17px;color:#5a3a14;margin-top:4px}
-  .hl-gz{color:#8a7350;letter-spacing:3px;margin-top:4px}
+  .hl-lunar{font-size:17px;color:#1a1a1a;margin-top:4px}
+  .hl-gz{color:#1a1a1a;letter-spacing:3px;margin-top:4px}
   .hl-yj{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .hl-yi,.hl-ji{border-radius:8px;padding:14px 16px;font-size:15px}
   .hl-yi{background:#f3e9d2}.hl-ji{background:#f6e3e0}
   .hl-yi b{color:#7a5a12;font-size:19px;margin-right:10px}
   .hl-ji b{color:#a31f1f;font-size:19px;margin-right:10px}
   .zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
-  .zbtn{background:#fffaf0;border:1px solid #e3d3ae;border-radius:10px;padding:12px 4px;font-size:26px;cursor:pointer;font-family:inherit;color:#5a3a14}
+  .zbtn{background:#fffaf0;border:1px solid #e3d3ae;border-radius:10px;padding:12px 4px;font-size:26px;cursor:pointer;font-family:inherit;color:#1a1a1a}
   .zbtn span{display:block;font-size:14px;margin-top:4px;letter-spacing:2px}
   .zbtn.on{border-color:#a31f1f;background:#f9e8e4;box-shadow:0 2px 8px rgba(163,31,31,.15)}
   .zrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0;font-size:16px}
   .stars{color:#d4af37;letter-spacing:2px}
   .formrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:14px}
-  .formrow label{font-size:14px;color:#5a3a14;letter-spacing:1px}
-  .formrow input,.formrow select{display:block;margin-top:5px;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit}
+  .formrow label{font-size:14px;color:#1a1a1a;letter-spacing:1px}
+  .formrow input,.formrow select{display:block;margin-top:5px;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit;font-weight:600;color:#1a1a1a}
   .bazi-pillars{display:flex;gap:14px;justify-content:center;margin:14px 0;flex-wrap:wrap}
   .bazi-pillars div{background:#f3e9d2;border:1px solid #e3d3ae;border-radius:10px;padding:12px 26px;text-align:center}
-  .bazi-pillars span{display:block;font-size:13px;color:#8a7350;letter-spacing:3px}
+  .bazi-pillars span{display:block;font-size:13px;color:#1a1a1a;letter-spacing:3px}
   .bazi-pillars b{font-size:26px;color:#a31f1f;letter-spacing:4px}
   .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
   .jday{background:#f3e9d2;border:1px solid #e3d3ae;border-radius:10px;padding:14px;text-align:center}
   .jday b{display:block;color:#a31f1f;font-size:18px}
-  .jday span{display:block;font-size:13px;color:#8a7350;margin-top:3px}
+  .jday span{display:block;font-size:13px;color:#1a1a1a;margin-top:3px}
   .klist details{background:#fffaf0;border:1px solid #e3d3ae;border-left:4px solid #a31f1f;border-radius:8px;margin-bottom:12px;padding:16px 20px}
-  .klist summary{cursor:pointer;font-size:17px;color:#5a3a14;letter-spacing:1px;font-weight:600}
+  .klist summary{cursor:pointer;font-size:17px;color:#1a1a1a;letter-spacing:1px;font-weight:600}
   .kbody{margin-top:12px}
-  .kbody p{margin-bottom:10px;color:#5a4a30;font-size:15px}
+  .kbody p{margin-bottom:10px;color:#1a1a1a;font-size:15px}
   .kbody a{color:#a31f1f}
 
   nav{position:sticky;top:0;z-index:40;background:#8c1a1a;border-bottom:2px solid #d4af37;overflow-x:auto;white-space:nowrap;text-align:center;padding:10px 6px}
-  nav a{color:#f7e8c8;text-decoration:none;font-size:15px;letter-spacing:2px;margin:0 12px}
+  nav a{color:#f7e8c8;text-decoration:none;font-size:15px;font-weight:700;letter-spacing:2px;margin:0 12px}
   nav a:hover{color:#d4af37}
   section{scroll-margin-top:52px}
   .hook{text-align:center;padding:34px 20px 6px}
-  .hook p{color:#8a7350;letter-spacing:2px;margin-bottom:16px;font-size:15px}
+  .hook p{color:#1a1a1a;letter-spacing:2px;margin-bottom:16px;font-size:15px}
   .hook .big{display:inline-block;background:#a31f1f;color:#f7e8c8;font-size:20px;font-weight:700;letter-spacing:4px;padding:15px 46px;border-radius:32px;text-decoration:none;box-shadow:0 4px 14px rgba(163,31,31,.35)}
   .hook .big:hover{background:#8c1a1a}
   .banner{max-width:980px;margin:26px auto 0;padding:0 20px}
   .banner-in{background:linear-gradient(90deg,#a31f1f,#c0392b);border:2px solid #d4af37;border-radius:12px;color:#f7e8c8;text-align:center;padding:20px}
   .banner-in b{font-size:21px;letter-spacing:4px}
   .banner-in p{color:#ecd9ac;font-size:14px;margin:6px 0 12px;letter-spacing:1px}
-  .banner-in a{display:inline-block;background:#d4af37;color:#5a3a14;font-weight:700;padding:9px 30px;border-radius:22px;text-decoration:none;letter-spacing:2px}
-  .meta{font-size:13px;color:#a08a64;letter-spacing:1px;margin:-4px 0 4px}
+  .banner-in a{display:inline-block;background:#d4af37;color:#1a1a1a;font-weight:700;padding:9px 30px;border-radius:22px;text-decoration:none;letter-spacing:2px}
+  .meta{font-size:13px;color:#333333;letter-spacing:1px;margin:-4px 0 4px}
   .tag{display:inline-block;background:#a31f1f;color:#f7e8c8;font-size:12px;letter-spacing:2px;border-radius:12px;padding:2px 12px;margin-bottom:8px}
-  .samples{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
-  .samples a{flex:0 0 auto}
-  .samples img{height:340px;border:1px solid #e3d3ae;border-radius:8px;box-shadow:0 2px 10px rgba(120,80,20,.15);background:#fff}
-  .samples figcaption{text-align:center;font-size:13px;color:#8a7350;margin-top:6px;letter-spacing:1px}
+  .samples{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:6px 2px 14px}
+  .samples figure{margin:0}
+  .samples img{width:100%;height:auto;display:block;border:1px solid #e3d3ae;border-radius:8px;box-shadow:0 2px 10px rgba(120,80,20,.15);background:#fff;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  .samples figcaption{text-align:center;font-size:14px;color:#1a1a1a;margin-top:6px;letter-spacing:1px}
+  #lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:100;align-items:center;justify-content:center;flex-direction:column;padding:16px}
+  #lightbox.open{display:flex}
+  #lightbox img{max-width:94vw;max-height:82vh;border-radius:6px;background:#fff;box-shadow:0 6px 30px rgba(0,0,0,.5)}
+  #lb-cap{color:#f7e8c8;font-size:15px;letter-spacing:2px;margin-top:12px}
+  #lb-close{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #d4af37;background:#a31f1f;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:101}
+  .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid #d4af37;background:rgba(163,31,31,.85);color:#fff;font-size:22px;cursor:pointer;z-index:101}
+  #lb-prev{left:10px}#lb-next{right:10px}
 </style>
 </head>
 <body>
@@ -270,10 +277,17 @@
   <h2>详 批 报 告 样 品 预 览</h2>
   <p class="sub">紫微斗数详批报告样品（共 18 页）· 点图放大查看</p>
   <div class="samples">
-    <figure><a href="sample-01.jpg" target="_blank"><img src="sample-01.jpg" alt="详批报告封面"></a><figcaption>封面</figcaption></figure>
-    <figure><a href="sample-02.jpg" target="_blank"><img src="sample-02.jpg" alt="命盘概要"></a><figcaption>命盘概要</figcaption></figure>
-    <figure><a href="sample-03.jpg" target="_blank"><img src="sample-03.jpg" alt="命盘总纲"></a><figcaption>命盘总纲</figcaption></figure>
-    <figure><a href="sample-04.jpg" target="_blank"><img src="sample-04.jpg" alt="四化解析"></a><figcaption>四化解析</figcaption></figure>
+    <figure><img src="sample-01.jpg" alt="详批报告封面" loading="lazy" decoding="async" onclick="openLightbox(0)"><figcaption>封面</figcaption></figure>
+    <figure><img src="sample-02.jpg" alt="命盘概要" loading="lazy" decoding="async" onclick="openLightbox(1)"><figcaption>命盘概要</figcaption></figure>
+    <figure><img src="sample-03.jpg" alt="命盘总纲" loading="lazy" decoding="async" onclick="openLightbox(2)"><figcaption>命盘总纲</figcaption></figure>
+    <figure><img src="sample-04.jpg" alt="四化解析" loading="lazy" decoding="async" onclick="openLightbox(3)"><figcaption>四化解析</figcaption></figure>
+  </div>
+  <div id="lightbox" onclick="if(event.target===this)closeLightbox()">
+    <button id="lb-close" aria-label="关闭" onclick="closeLightbox()">&times;</button>
+    <button class="lb-nav" id="lb-prev" aria-label="上一页" onclick="stepLightbox(-1)">&#8249;</button>
+    <img id="lb-img" src="" alt="详批报告样品大图">
+    <div id="lb-cap"></div>
+    <button class="lb-nav" id="lb-next" aria-label="下一页" onclick="stepLightbox(1)">&#8250;</button>
   </div>
 </section>
 
@@ -317,7 +331,7 @@
 <div id="mask" style="display:none;position:fixed;inset:0;background:rgba(40,20,5,.55);z-index:50;overflow:auto">
   <div style="max-width:460px;margin:36px auto;background:#fffaf0;border-radius:14px;padding:28px 26px;border-top:6px solid #a31f1f">
     <h3 style="color:#a31f1f;letter-spacing:3px;text-align:center;font-size:20px">填写订购资料</h3>
-    <p id="prodName" style="text-align:center;color:#8a7350;margin:8px 0 18px"></p>
+    <p id="prodName" style="text-align:center;color:#1a1a1a;margin:8px 0 18px"></p>
     <label>您的称呼 *</label><input id="f_name" placeholder="如：陈女士">
     <label>性别</label>
     <select id="f_gender"><option>女</option><option>男</option></select>
@@ -328,13 +342,13 @@
     <label>接收号码 / 邮箱 *</label><input id="f_contact" placeholder="WhatsApp号码或邮箱地址">
     <label>备注（想问的问题等）</label><textarea id="f_note" rows="3" placeholder="选填"></textarea>
     <button onclick="submitOrder()" style="width:100%;background:#a31f1f;color:#f7e8c8;border:none;padding:13px;border-radius:24px;font-size:16px;letter-spacing:3px;cursor:pointer;margin-top:8px">提交订单</button>
-    <button onclick="closeOrder()" style="width:100%;background:none;border:none;color:#8a7350;padding:10px;cursor:pointer">取消</button>
-    <p style="font-size:12px;color:#a08a64;text-align:center">提交后将跳转 WhatsApp 发送订单，我们确认后发付款链接</p>
+    <button onclick="closeOrder()" style="width:100%;background:none;border:none;color:#1a1a1a;padding:10px;cursor:pointer">取消</button>
+    <p style="font-size:12px;color:#333333;text-align:center">提交后将跳转 WhatsApp 发送订单，我们确认后发付款链接</p>
   </div>
 </div>
 <style>
-  #mask label{display:block;font-size:14px;color:#5a3a14;margin:12px 0 4px;letter-spacing:1px}
-  #mask input,#mask select,#mask textarea{width:100%;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit}
+  #mask label{display:block;font-size:14px;color:#1a1a1a;margin:12px 0 4px;letter-spacing:1px}
+  #mask input,#mask select,#mask textarea{width:100%;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit;font-weight:600;color:#1a1a1a}
 </style>
 <script>
 let curProduct="",curPrice="";
@@ -342,6 +356,21 @@ function openOrder(name,price){curProduct=name;curPrice=price;
   document.getElementById("prodName").textContent=name+" · "+price;
   document.getElementById("mask").style.display="block";}
 function closeOrder(){document.getElementById("mask").style.display="none";}
+const LB=[["sample-01.jpg","封面"],["sample-02.jpg","命盘概要"],["sample-03.jpg","命盘总纲"],["sample-04.jpg","四化解析"]];
+let lbIdx=0;
+function openLightbox(i){lbIdx=i;renderLightbox();
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow="hidden";}
+function renderLightbox(){const im=document.getElementById("lb-img");
+  im.src=LB[lbIdx][0];
+  document.getElementById("lb-cap").textContent=LB[lbIdx][1]+"（"+(lbIdx+1)+" / "+LB.length+"）· 点 × 或背景关闭";}
+function stepLightbox(d){lbIdx=(lbIdx+d+LB.length)%LB.length;renderLightbox();}
+function closeLightbox(){document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow="";}
+document.addEventListener("keydown",e=>{if(!document.getElementById("lightbox").classList.contains("open"))return;
+  if(e.key==="Escape")closeLightbox();
+  if(e.key==="ArrowLeft")stepLightbox(-1);
+  if(e.key==="ArrowRight")stepLightbox(1);});
 function submitOrder(){
   const v=id=>document.getElementById(id).value.trim();
   if(!v("f_name")||!v("f_birth")||!v("f_contact")){alert("请填写称呼、出生日期和接收号码/邮箱");return;}
