@@ -67,29 +67,61 @@
   .kbody{margin-top:12px}
   .kbody p{margin-bottom:10px;color:#5a4a30;font-size:15px}
   .kbody a{color:#a31f1f}
+
+  nav{position:sticky;top:0;z-index:40;background:#8c1a1a;border-bottom:2px solid #d4af37;overflow-x:auto;white-space:nowrap;text-align:center;padding:10px 6px}
+  nav a{color:#f7e8c8;text-decoration:none;font-size:15px;letter-spacing:2px;margin:0 12px}
+  nav a:hover{color:#d4af37}
+  section{scroll-margin-top:52px}
+  .hook{text-align:center;padding:34px 20px 6px}
+  .hook p{color:#8a7350;letter-spacing:2px;margin-bottom:16px;font-size:15px}
+  .hook .big{display:inline-block;background:#a31f1f;color:#f7e8c8;font-size:20px;font-weight:700;letter-spacing:4px;padding:15px 46px;border-radius:32px;text-decoration:none;box-shadow:0 4px 14px rgba(163,31,31,.35)}
+  .hook .big:hover{background:#8c1a1a}
+  .banner{max-width:980px;margin:26px auto 0;padding:0 20px}
+  .banner-in{background:linear-gradient(90deg,#a31f1f,#c0392b);border:2px solid #d4af37;border-radius:12px;color:#f7e8c8;text-align:center;padding:20px}
+  .banner-in b{font-size:21px;letter-spacing:4px}
+  .banner-in p{color:#ecd9ac;font-size:14px;margin:6px 0 12px;letter-spacing:1px}
+  .banner-in a{display:inline-block;background:#d4af37;color:#5a3a14;font-weight:700;padding:9px 30px;border-radius:22px;text-decoration:none;letter-spacing:2px}
+  .meta{font-size:13px;color:#a08a64;letter-spacing:1px;margin:-4px 0 4px}
+  .tag{display:inline-block;background:#a31f1f;color:#f7e8c8;font-size:12px;letter-spacing:2px;border-radius:12px;padding:2px 12px;margin-bottom:8px}
+  .samples{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 14px}
+  .samples a{flex:0 0 auto}
+  .samples img{height:340px;border:1px solid #e3d3ae;border-radius:8px;box-shadow:0 2px 10px rgba(120,80,20,.15);background:#fff}
+  .samples figcaption{text-align:center;font-size:13px;color:#8a7350;margin-top:6px;letter-spacing:1px}
 </style>
 </head>
 <body>
 <header>
   <div class="seal">海外华人 · 中文命理</div>
   <h1>福星堂</h1>
-  <p>八字详批 · 年度运势 · 宝宝取名 · 姻缘合盘</p>
+  <p>紫微斗数详批 · 八字详批 · 年度运势 · 宝宝取名 · 姻缘合盘</p>
 </header>
+<nav>
+  <a href="#huangli-sec">黄历</a><a href="#zodiac-sec">每日运势</a><a href="#free-sec">免费简批</a><a href="#reports-sec">命理报告</a><a href="#mascot-sec">吉祥物</a><a href="#knowledge-sec">知识专栏</a>
+</nav>
+<div class="hook">
+  <p>先免费测一测您的性格与财运，再决定要不要详批</p>
+  <a class="big" href="#free-sec">免费八字简批</a>
+</div>
+<div class="banner"><div class="banner-in">
+  <b>🧧 2027 运势早知道</b>
+  <p>逐月财运 · 事业 · 感情 · 健康，年底订购，提前布局新一年</p>
+  <a href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">订购年度运势 $15</a>
+</div></div>
 
-<section>
+<section id="huangli-sec">
   <h2>万 年 历 · 黄 历</h2>
   <p class="sub">今日宜忌 · 仅供参考</p>
   <div class="panel" id="huangli">加载中…</div>
 </section>
 
-<section>
+<section id="zodiac-sec">
   <h2>每 日 生 肖 运 势</h2>
   <p class="sub">点选您的生肖，查看今日运势</p>
   <div class="zgrid" id="zgrid"></div>
   <div class="panel" id="zodiacOut" style="margin-top:18px"></div>
 </section>
 
-<section>
+<section id="free-sec">
   <h2>免 费 八 字 简 批</h2>
   <p class="sub">输入出生日期，免费看性格与财运简版</p>
   <div class="panel">
@@ -103,14 +135,24 @@
 </section>
 
 
-<section>
+<section id="reports-sec">
   <h2>命 理 报 告</h2>
   <p class="sub">线上订购 · 24 小时内 PDF 交付</p>
   <div class="grid">
     <div class="card">
+      <div class="tag">镇店详批</div>
+      <div class="icon">🌌</div>
+      <h3>紫微斗数详批报告</h3>
+      <p>十二宫逐宫分析、生年四化、八大限 80 个流年逐年解读，事业财运婚姻健康全面详批。</p>
+      <div class="meta">约 18 页 PDF · 24 小时内交付</div>
+      <div class="price">$29</div>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('紫微斗数详批报告','$29')">立即测算</a>
+    </div>
+    <div class="card">
       <div class="icon">☯</div>
       <h3>八字详批报告</h3>
       <p>性格天赋、财运事业、婚姻感情、健康提示，附未来十年大运走势。</p>
+      <div class="meta">约 5 页 PDF · 24 小时内交付</div>
       <div class="price">$19</div>
       <a class="btn" href="javascript:void(0)" onclick="openOrder('八字详批报告','$19')">立即测算</a>
     </div>
@@ -118,6 +160,7 @@
       <div class="icon">🧧</div>
       <h3>2027 年度运势</h3>
       <p>逐月运势详解：财运、事业、感情、健康，附每月开运建议。</p>
+      <div class="meta">24 小时内 PDF 交付</div>
       <div class="price">$15</div>
       <a class="btn" href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">立即测算</a>
     </div>
@@ -125,6 +168,7 @@
       <div class="icon">👶</div>
       <h3>宝宝取名报告</h3>
       <p>结合宝宝八字五行喜忌，精选 10 个好名，附寓意与五行分析。</p>
+      <div class="meta">24 小时内 PDF 交付</div>
       <div class="price">$25</div>
       <a class="btn" href="javascript:void(0)" onclick="openOrder('宝宝取名报告','$25')">立即测算</a>
     </div>
@@ -132,13 +176,14 @@
       <div class="icon">💞</div>
       <h3>姻缘合盘报告</h3>
       <p>两个人八字合不合？性格互补、财运共振、相处建议一份说清。</p>
+      <div class="meta">24 小时内 PDF 交付</div>
       <div class="price">$25</div>
       <a class="btn" href="javascript:void(0)" onclick="openOrder('姻缘合盘报告','$25')">立即测算</a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="mascot-sec">
   <h2>转 运 吉 祥 物</h2>
   <p class="sub">开光祈福 · 数字交付 · 付款即发</p>
   <div class="grid">
@@ -188,7 +233,7 @@
   </div>
 </section>
 
-<section>
+<section id="knowledge-sec">
   <h2>命 理 知 识</h2>
   <p class="sub">通俗易懂 · 每天学一点</p>
   <div class="klist">
@@ -218,6 +263,30 @@
       <p>想提前看自己 2027 年逐月的财运、事业、感情走势，可以订购<a href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">2027 年度运势报告（$15）</a>，年底订购正当时。</p>
     </div></details>
   </div>
+</section>
+
+
+<section id="sample-sec">
+  <h2>详 批 报 告 样 品 预 览</h2>
+  <p class="sub">紫微斗数详批报告样品（共 18 页）· 点图放大查看</p>
+  <div class="samples">
+    <figure><a href="sample-01.jpg" target="_blank"><img src="sample-01.jpg" alt="详批报告封面"></a><figcaption>封面</figcaption></figure>
+    <figure><a href="sample-02.jpg" target="_blank"><img src="sample-02.jpg" alt="命盘概要"></a><figcaption>命盘概要</figcaption></figure>
+    <figure><a href="sample-03.jpg" target="_blank"><img src="sample-03.jpg" alt="命盘总纲"></a><figcaption>命盘总纲</figcaption></figure>
+    <figure><a href="sample-04.jpg" target="_blank"><img src="sample-04.jpg" alt="四化解析"></a><figcaption>四化解析</figcaption></figure>
+  </div>
+</section>
+
+<section id="trust-sec">
+  <h2>交 付 流 程</h2>
+  <p class="sub">专业排盘 · 详批报告 · 线上交付</p>
+  <div class="steps">
+    <div class="step"><b>① 下单填资料</b>选择报告，填写出生年月日时与接收方式</div>
+    <div class="step"><b>② 专业排盘</b>按您的生辰排盘核对，时辰不清会先与您确认</div>
+    <div class="step"><b>③ 详批报告</b>生成福星堂品牌 PDF 报告，如样品预览所示</div>
+    <div class="step"><b>④ 线上交付</b>24 小时内发到您的 WhatsApp 或邮箱</div>
+  </div>
+  <p class="note" style="text-align:center;margin-top:18px">报告内容仅供娱乐参考，不构成医疗、投资、法律或婚姻决策建议。</p>
 </section>
 
 <section>
