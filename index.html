@@ -122,7 +122,13 @@
 
 <section id="huangli-sec">
   <h2>万 年 历 · 黄 历</h2>
-  <p class="sub">今日宜忌 · 仅供参考</p>
+  <p class="sub">选日期查宜忌 · 仅供参考</p>
+  <div class="formrow" style="justify-content:center">
+    <label>选择日期<input type="date" id="hl_date" min="1900-01-31" max="2100-12-31" onchange="hlPick(this.value)"></label>
+    <button class="btn" style="border:none;cursor:pointer;font-family:inherit;padding:10px 18px" onclick="hlShift(-1)">← 前一天</button>
+    <button class="btn" style="border:none;cursor:pointer;font-family:inherit;padding:10px 18px" onclick="hlShift(1)">后一天 →</button>
+    <button class="btn" style="border:none;cursor:pointer;font-family:inherit;padding:10px 18px;background:#7a5a12" onclick="hlToday()">回到今天</button>
+  </div>
   <div class="panel" id="huangli">加载中…</div>
 </section>
 
@@ -446,9 +452,16 @@ function dayYiJi(y,m,d){
   const ji=pick(JI_POOL,4,[...yi,...yi.map(x=>conflict[x]).filter(Boolean)]);
   return {yi,ji};
 }
-/* 黄历渲染 */
+/* 黄历渲染（可查任意日期） */
+let hlCurrent=new Date();
+function hlFmt(dt){const p=n=>String(n).padStart(2,"0");return dt.getFullYear()+"-"+p(dt.getMonth()+1)+"-"+p(dt.getDate());}
+function hlPick(v){ if(!v)return; const [y,m,d]=v.split("-").map(Number);
+  hlCurrent=new Date(y,m-1,d); renderHuangli(); }
+function hlShift(n){ hlCurrent=new Date(hlCurrent.getFullYear(),hlCurrent.getMonth(),hlCurrent.getDate()+n); renderHuangli(); }
+function hlToday(){ hlCurrent=new Date(); renderHuangli(); }
 function renderHuangli(){
-  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+  const now=hlCurrent, y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+  const inp=document.getElementById("hl_date"); if(inp)inp.value=hlFmt(now);
   const lu=solar2lunar(now), gy=gzYear(y,m,d), gm=gzMonth(y,m,d), gd=gzDay(y,m,d), yj=dayYiJi(y,m,d);
   const week="日一二三四五六"[now.getDay()];
   document.getElementById("huangli").innerHTML=
