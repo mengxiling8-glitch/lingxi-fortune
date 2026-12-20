@@ -50,28 +50,28 @@
       <h3>八字详批报告</h3>
       <p>性格天赋、财运事业、婚姻感情、健康提示，附未来十年大运走势。</p>
       <div class="price">$19</div>
-      <a class="btn" href="#order">立即测算</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('八字详批报告','$19')">立即测算</a>
     </div>
     <div class="card">
       <div class="icon">🧧</div>
       <h3>2027 年度运势</h3>
       <p>逐月运势详解：财运、事业、感情、健康，附每月开运建议。</p>
       <div class="price">$15</div>
-      <a class="btn" href="#order">立即测算</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">立即测算</a>
     </div>
     <div class="card">
       <div class="icon">👶</div>
       <h3>宝宝取名报告</h3>
       <p>结合宝宝八字五行喜忌，精选 10 个好名，附寓意与五行分析。</p>
       <div class="price">$25</div>
-      <a class="btn" href="#order">立即测算</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('宝宝取名报告','$25')">立即测算</a>
     </div>
     <div class="card">
       <div class="icon">💞</div>
       <h3>姻缘合盘报告</h3>
       <p>两个人八字合不合？性格互补、财运共振、相处建议一份说清。</p>
       <div class="price">$25</div>
-      <a class="btn" href="#order">立即测算</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('姻缘合盘报告','$25')">立即测算</a>
     </div>
   </div>
 </section>
@@ -85,28 +85,28 @@
       <h3>开光护身符（数字版）</h3>
       <p>大师开光平安符高清图 + 专属祈福文，可设为手机壁纸随身携带。</p>
       <div class="price">$9</div>
-      <a class="btn" href="#order">请符回家</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('开光护身符（数字版）','$9')">请符回家</a>
     </div>
     <div class="card gold">
       <div class="icon">🐉</div>
       <h3>转运吉祥物壁纸包</h3>
       <p>貔貅、麒麟、锦鲤等 12 款转运壁纸，按您的五行喜忌精选搭配。</p>
       <div class="price">$12</div>
-      <a class="btn" href="#order">立即获取</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('转运吉祥物壁纸包','$12')">立即获取</a>
     </div>
     <div class="card gold">
       <div class="icon">🔮</div>
       <h3>本命年化太岁套装</h3>
       <p>化太岁符 + 本命年注意事项报告 + 每月祈福提醒，平安过本命年。</p>
       <div class="price">$19</div>
-      <a class="btn" href="#order">立即获取</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('本命年化太岁套装','$19')">立即获取</a>
     </div>
     <div class="card gold">
       <div class="icon">💰</div>
       <h3>招财进宝祈福包</h3>
       <p>招财符 + 财位布置指南 + 开业/乔迁吉日查询，生意人必备。</p>
       <div class="price">$15</div>
-      <a class="btn" href="#order">立即获取</a>
+      <a class="btn" href="javascript:void(0)" onclick="openOrder('招财进宝祈福包','$15')">立即获取</a>
     </div>
   </div>
 </section>
@@ -135,5 +135,44 @@
 </footer>
 
 <a class="wa" href="https://wa.me/2250716802219?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%E5%91%BD%E7%90%86%E6%8A%A5%E5%91%8A" target="_blank">WhatsApp 咨询</a>
+
+<div id="mask" style="display:none;position:fixed;inset:0;background:rgba(40,20,5,.55);z-index:50;overflow:auto">
+  <div style="max-width:460px;margin:36px auto;background:#fffaf0;border-radius:14px;padding:28px 26px;border-top:6px solid #a31f1f">
+    <h3 style="color:#a31f1f;letter-spacing:3px;text-align:center;font-size:20px">填写订购资料</h3>
+    <p id="prodName" style="text-align:center;color:#8a7350;margin:8px 0 18px"></p>
+    <label>您的称呼 *</label><input id="f_name" placeholder="如：陈女士">
+    <label>性别</label>
+    <select id="f_gender"><option>女</option><option>男</option></select>
+    <label>出生日期 *（公历/农历请备注）</label><input id="f_birth" placeholder="如：1990年5月15日">
+    <label>出生时辰（不知道可留空）</label><input id="f_hour" placeholder="如：上午8点半 / 辰时">
+    <label>接收方式 *</label>
+    <select id="f_way"><option>WhatsApp</option><option>邮箱</option></select>
+    <label>接收号码 / 邮箱 *</label><input id="f_contact" placeholder="WhatsApp号码或邮箱地址">
+    <label>备注（想问的问题等）</label><textarea id="f_note" rows="3" placeholder="选填"></textarea>
+    <button onclick="submitOrder()" style="width:100%;background:#a31f1f;color:#f7e8c8;border:none;padding:13px;border-radius:24px;font-size:16px;letter-spacing:3px;cursor:pointer;margin-top:8px">提交订单</button>
+    <button onclick="closeOrder()" style="width:100%;background:none;border:none;color:#8a7350;padding:10px;cursor:pointer">取消</button>
+    <p style="font-size:12px;color:#a08a64;text-align:center">提交后将跳转 WhatsApp 发送订单，我们确认后发付款链接</p>
+  </div>
+</div>
+<style>
+  #mask label{display:block;font-size:14px;color:#5a3a14;margin:12px 0 4px;letter-spacing:1px}
+  #mask input,#mask select,#mask textarea{width:100%;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit}
+</style>
+<script>
+let curProduct="",curPrice="";
+function openOrder(name,price){curProduct=name;curPrice=price;
+  document.getElementById("prodName").textContent=name+" · "+price;
+  document.getElementById("mask").style.display="block";}
+function closeOrder(){document.getElementById("mask").style.display="none";}
+function submitOrder(){
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v("f_name")||!v("f_birth")||!v("f_contact")){alert("请填写称呼、出生日期和接收号码/邮箱");return;}
+  const text="你好，我要订购【"+curProduct+"】"+curPrice+"\n称呼："+v("f_name")+"\n性别："+v("f_gender")
+    +"\n出生日期："+v("f_birth")+"\n出生时辰："+(v("f_hour")||"不详")
+    +"\n接收方式："+v("f_way")+"\n接收号码/邮箱："+v("f_contact")
+    +(v("f_note")?"\n备注："+v("f_note"):"");
+  window.open("https://wa.me/2250716802219?text="+encodeURIComponent(text),"_blank");
+  closeOrder();}
+</script>
 </body>
 </html>
