@@ -32,6 +32,41 @@
   .faq b{color:#a31f1f}
   footer{text-align:center;padding:36px 20px;color:#a08a64;font-size:13px;border-top:1px solid #e3d3ae;margin-top:40px}
   .wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;padding:12px 22px;border-radius:28px;text-decoration:none;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+  .panel{background:#fffaf0;border:1px solid #e3d3ae;border-top:4px solid #d4af37;border-radius:10px;padding:26px 24px;box-shadow:0 2px 10px rgba(120,80,20,.08)}
+  .panel p{margin-bottom:10px;color:#5a4a30;font-size:15px}
+  .panel a{color:#a31f1f}
+  .note{font-size:13px;color:#a08a64}
+  .hl-top{text-align:center;margin-bottom:16px}
+  .hl-date{font-size:24px;color:#a31f1f;font-weight:700;letter-spacing:2px}
+  .hl-lunar{font-size:17px;color:#5a3a14;margin-top:4px}
+  .hl-gz{color:#8a7350;letter-spacing:3px;margin-top:4px}
+  .hl-yj{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl-yi,.hl-ji{border-radius:8px;padding:14px 16px;font-size:15px}
+  .hl-yi{background:#f3e9d2}.hl-ji{background:#f6e3e0}
+  .hl-yi b{color:#7a5a12;font-size:19px;margin-right:10px}
+  .hl-ji b{color:#a31f1f;font-size:19px;margin-right:10px}
+  .zgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
+  .zbtn{background:#fffaf0;border:1px solid #e3d3ae;border-radius:10px;padding:12px 4px;font-size:26px;cursor:pointer;font-family:inherit;color:#5a3a14}
+  .zbtn span{display:block;font-size:14px;margin-top:4px;letter-spacing:2px}
+  .zbtn.on{border-color:#a31f1f;background:#f9e8e4;box-shadow:0 2px 8px rgba(163,31,31,.15)}
+  .zrows{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0;font-size:16px}
+  .stars{color:#d4af37;letter-spacing:2px}
+  .formrow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:14px}
+  .formrow label{font-size:14px;color:#5a3a14;letter-spacing:1px}
+  .formrow input,.formrow select{display:block;margin-top:5px;padding:10px 12px;border:1px solid #e3d3ae;border-radius:8px;background:#fff;font-size:15px;font-family:inherit}
+  .bazi-pillars{display:flex;gap:14px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+  .bazi-pillars div{background:#f3e9d2;border:1px solid #e3d3ae;border-radius:10px;padding:12px 26px;text-align:center}
+  .bazi-pillars span{display:block;font-size:13px;color:#8a7350;letter-spacing:3px}
+  .bazi-pillars b{font-size:26px;color:#a31f1f;letter-spacing:4px}
+  .jgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+  .jday{background:#f3e9d2;border:1px solid #e3d3ae;border-radius:10px;padding:14px;text-align:center}
+  .jday b{display:block;color:#a31f1f;font-size:18px}
+  .jday span{display:block;font-size:13px;color:#8a7350;margin-top:3px}
+  .klist details{background:#fffaf0;border:1px solid #e3d3ae;border-left:4px solid #a31f1f;border-radius:8px;margin-bottom:12px;padding:16px 20px}
+  .klist summary{cursor:pointer;font-size:17px;color:#5a3a14;letter-spacing:1px;font-weight:600}
+  .kbody{margin-top:12px}
+  .kbody p{margin-bottom:10px;color:#5a4a30;font-size:15px}
+  .kbody a{color:#a31f1f}
 </style>
 </head>
 <body>
@@ -40,6 +75,33 @@
   <h1>福星堂</h1>
   <p>八字详批 · 年度运势 · 宝宝取名 · 姻缘合盘</p>
 </header>
+
+<section>
+  <h2>万 年 历 · 黄 历</h2>
+  <p class="sub">今日宜忌 · 仅供参考</p>
+  <div class="panel" id="huangli">加载中…</div>
+</section>
+
+<section>
+  <h2>每 日 生 肖 运 势</h2>
+  <p class="sub">点选您的生肖，查看今日运势</p>
+  <div class="zgrid" id="zgrid"></div>
+  <div class="panel" id="zodiacOut" style="margin-top:18px"></div>
+</section>
+
+<section>
+  <h2>免 费 八 字 简 批</h2>
+  <p class="sub">输入出生日期，免费看性格与财运简版</p>
+  <div class="panel">
+    <div class="formrow">
+      <label>出生日期（公历）<input type="date" id="b_date"></label>
+      <label>性别<select id="b_gender"><option>女</option><option>男</option></select></label>
+      <button class="btn" style="border:none;cursor:pointer;font-family:inherit" onclick="freeBazi()">免费测算</button>
+    </div>
+    <div id="baziOut"></div>
+  </div>
+</section>
+
 
 <section>
   <h2>命 理 报 告</h2>
@@ -112,6 +174,53 @@
 </section>
 
 <section>
+  <h2>吉 日 查 询</h2>
+  <p class="sub">选事项和月份，查黄历吉日（仅供参考）</p>
+  <div class="panel">
+    <div class="formrow">
+      <label>事项<select id="j_event">
+        <option>结婚</option><option>开业</option><option>乔迁</option><option>出行</option><option>签约</option><option>动土</option><option>安床</option><option>祭祀</option>
+      </select></label>
+      <label>月份<input type="month" id="j_month"></label>
+      <button class="btn" style="border:none;cursor:pointer;font-family:inherit" onclick="queryJiri()">查询吉日</button>
+    </div>
+    <div id="jiriOut"></div>
+  </div>
+</section>
+
+<section>
+  <h2>命 理 知 识</h2>
+  <p class="sub">通俗易懂 · 每天学一点</p>
+  <div class="klist">
+    <details><summary>八字入门：出生时间为什么能看命？</summary><div class="kbody">
+      <p>八字，就是把出生年、月、日、时各换成一组「天干地支」，共八个字。比如 1990 年 5 月 15 日上午出生，排出来是庚午年、辛巳月、庚辰日、戊辰时。古人认为，人出生那一刻天地间的气场，会在性格和运势上留下印记，八字就是解读这份印记的工具。</p>
+      <p>八个字里，日柱的天干叫「日主」，代表你自己；其余七个字分别对应父母、兄弟、配偶、子女以及财运、事业等。看八字不是算命先生掐指一算，而是一套有规则的推演：先看日主强弱，再看五行是否平衡，最后结合大运流年判断哪个阶段顺、哪个阶段要谨慎。</p>
+      <p>需要提醒的是，八字看的是趋势和倾向，不是注定的命运。同样的八字，不同的人生选择，结果可以差很远。把它当作认识自己、规划人生的参考，才是最合适的用法。想知道自己的八字全貌，可以订购我们的<a href="javascript:void(0)" onclick="openOrder('八字详批报告','$19')">八字详批报告（$19）</a>。</p>
+    </div></details>
+    <details><summary>五行相生相克：一张图看懂金木水火土</summary><div class="kbody">
+      <p>五行是金、木、水、火、土五种基本能量。相生是互相滋养：木生火、火生土、土生金、金生水、水生木。相克是互相制约：木克土、土克水、水克火、火克金、金克木。生与克不是好与坏，而是平衡——只有生没有克，能量会泛滥；只有克没有生，能量会枯竭。</p>
+      <p>每个人的八字里五种五行多少不一。某种五行太旺，性格上就会有对应的表现：火旺的人热情急躁，金旺的人果断刚毅，木旺的人仁慈进取，水旺的人聪明灵活，土旺的人稳重包容。某种五行缺失或太弱，则是需要后天补足的地方，取名、穿衣颜色、居住方位都可以用来调和。</p>
+      <p>宝宝取名讲究五行补益，就是这个道理：八字缺什么、喜什么，名字里就补什么。想给宝宝起个补五行又好听的名字，可以看看我们的<a href="javascript:void(0)" onclick="openOrder('宝宝取名报告','$25')">宝宝取名报告（$25）</a>。</p>
+    </div></details>
+    <details><summary>本命年注意事项：犯太岁真的要小心吗？</summary><div class="kbody">
+      <p>本命年就是自己的生肖年，每 12 年轮一次。传统说法里本命年「犯太岁」，运势容易起伏，所以民间有穿红内衣、系红腰带、戴护身符的习俗，寓意辟邪挡灾、图个平安顺遂。</p>
+      <p>其实从命理角度看，本命年不一定是坏事：它更像一个「大考年」，变动多、机会也多。真正要注意的是三件事：一是重大决定多留余地，不冲动投资和跳槽；二是注意身体和出行安全，定期体检；三是人际关系上少争执，多包容。心态稳住了，本命年反而能成为转折点。</p>
+      <p>2027 年是羊年，属羊的朋友迎来本命年；属牛、属狗、属龙的朋友也与太岁有冲、刑、破的关系，同样值得提前准备。我们准备了<a href="javascript:void(0)" onclick="openOrder('本命年化太岁套装','$19')">本命年化太岁套装（$19）</a>，含化太岁符和每月注意事项。</p>
+    </div></details>
+    <details><summary>宝宝取名讲究：好名字要过哪几关？</summary><div class="kbody">
+      <p>给宝宝取名，老一辈讲究很多，归纳起来是四关。第一关是八字五行：名字用字的五行要补宝宝八字的喜用神，缺金补金、喜水补水。第二关是音律：声调有起伏、读起来顺口响亮，避免生僻字和拗口组合。第三关是寓意：字义要积极美好，又不能太满，古人讲究「月满则亏」，名字留一点余地反而福气长久。</p>
+      <p>第四关是避讳：不与长辈重名、不用谐音不雅的字、在海外生活的家庭还要考虑英文发音是否容易读、会不会有歧义。这四关都过了，再从中挑最合眼缘的，就是好名字。</p>
+      <p>我们结合宝宝出生时间排八字、定喜用神，精选 10 个名字并逐个说明寓意和五行，详见<a href="javascript:void(0)" onclick="openOrder('宝宝取名报告','$25')">宝宝取名报告（$25）</a>。</p>
+    </div></details>
+    <details><summary>2027 运势早知道：羊年谁最旺？</summary><div class="kbody">
+      <p>2027 年是丁未羊年，天干丁火、地支未土，火生土，整体是「火土两旺」的年份。做生意的朋友，土主信誉与积累，适合稳扎稳打、置业扩张；火主名气与曝光，做自媒体、销售、服务行业的人容易被看见。</p>
+      <p>生肖方面，属兔、属猪的朋友与羊三合，贵人运强，适合合作与婚嫁；属马的朋友与羊六合，感情事业都有助力；属羊本命年、属牛冲太岁，则要提前规划、稳字当头。具体到每个人，还要结合自己的八字和大运，生肖只是大方向。</p>
+      <p>想提前看自己 2027 年逐月的财运、事业、感情走势，可以订购<a href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">2027 年度运势报告（$15）</a>，年底订购正当时。</p>
+    </div></details>
+  </div>
+</section>
+
+<section>
   <h2>如 何 订 购</h2>
   <p class="sub">&nbsp;</p>
   <div class="steps">
@@ -173,6 +282,168 @@ function submitOrder(){
     +(v("f_note")?"\n备注："+v("f_note"):"");
   window.open("https://wa.me/2250716802219?text="+encodeURIComponent(text),"_blank");
   closeOrder();}
+</script>
+<script>
+/* ===== 福星堂：黄历 / 生肖运势 / 免费简批 / 吉日查询（纯前端） ===== */
+const TG="甲乙丙丁戊己庚辛壬癸", DZ="子丑寅卯辰巳午未申酉戌亥";
+const ZODIAC=["鼠","牛","虎","兔","龙","蛇","马","羊","猴","鸡","狗","猪"];
+const ZICON=["🐭","🐮","🐯","🐰","🐲","🐍","🐴","🐐","🐵","🐔","🐶","🐷"];
+/* 农历数据 1900-2100 */
+const LUNAR_INFO=[0x04bd8,0x04ae0,0x0a570,0x054d5,0x0d260,0x0d950,0x16554,0x056a0,0x09ad0,0x055d2,0x04ae0,0x0a5b6,0x0a4d0,0x0d250,0x1d255,0x0b540,0x0d6a0,0x0ada2,0x095b0,0x14977,0x04970,0x0a4b0,0x0b4b5,0x06a50,0x06d40,0x1ab54,0x02b60,0x09570,0x052f2,0x04970,0x06566,0x0d4a0,0x0ea50,0x06e95,0x05ad0,0x02b60,0x186e3,0x092e0,0x1c8d7,0x0c950,0x0d4a0,0x1d8a6,0x0b550,0x056a0,0x1a5b4,0x025d0,0x092d0,0x0d2b2,0x0a950,0x0b557,0x06ca0,0x0b550,0x15355,0x04da0,0x0a5b0,0x14573,0x052b0,0x0a9a8,0x0e950,0x06aa0,0x0aea6,0x0ab50,0x04b60,0x0aae4,0x0a570,0x05260,0x0f263,0x0d950,0x05b57,0x056a0,0x096d0,0x04dd5,0x04ad0,0x0a4d0,0x0d4d4,0x0d250,0x0d558,0x0b540,0x0b6a0,0x195a6,0x095b0,0x049b0,0x0a974,0x0a4b0,0x0b27a,0x06a50,0x06d40,0x0af46,0x0ab60,0x09570,0x04af5,0x04970,0x064b0,0x074a3,0x0ea50,0x06b58,0x055c0,0x0ab60,0x096d5,0x092e0,0x0c960,0x0d954,0x0d4a0,0x0da50,0x07552,0x056a0,0x0abb7,0x025d0,0x092d0,0x0cab5,0x0a950,0x0b4a0,0x0baa4,0x0ad50,0x055d9,0x04ba0,0x0a5b0,0x15176,0x052b0,0x0a930,0x07954,0x06aa0,0x0ad50,0x05b52,0x04b60,0x0a6e6,0x0a4e0,0x0d260,0x0ea65,0x0d530,0x05aa0,0x076a3,0x096d0,0x04afb,0x04ad0,0x0a4d0,0x1d0b6,0x0d250,0x0d520,0x0dd45,0x0b5a0,0x056d0,0x055b2,0x049b0,0x0a577,0x0a4b0,0x0aa50,0x1b255,0x06d20,0x0ada0,0x14b63,0x09370,0x049f8,0x04970,0x064b0,0x168a6,0x0ea50,0x06b20,0x1a6c4,0x0aae0,0x0a2e0,0x0d2e3,0x0c960,0x0d557,0x0d4a0,0x0da50,0x05d55,0x056a0,0x0a6d0,0x055d4,0x052d0,0x0a9b8,0x0a950,0x0b4a0,0x0b6a6,0x0ad50,0x055a0,0x0aba4,0x0a5b0,0x052b0,0x0b273,0x06930,0x07337,0x06aa0,0x0ad50,0x14b55,0x04b60,0x0a570,0x054e4,0x0d160,0x0e968,0x0d520,0x0daa0,0x16aa6,0x056d0,0x04ae0,0x0a9d4,0x0a2d0,0x0d150,0x0f252,0x0d520];
+function leapMonth(y){return LUNAR_INFO[y-1900]&0xf;}
+function leapDays(y){return leapMonth(y)?((LUNAR_INFO[y-1900]&0x10000)?30:29):0;}
+function monthDays(y,m){return (LUNAR_INFO[y-1900]&(0x10000>>m))?30:29;}
+function lunarYearDays(y){let s=348;for(let i=0x8000;i>0x8;i>>=1)s+=(LUNAR_INFO[y-1900]&i)?1:0;return s+leapDays(y);}
+function solar2lunar(date){
+  let offset=Math.floor((Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())-Date.UTC(1900,0,31))/86400000);
+  let y=1900,temp=0;
+  for(;y<2101&&offset>0;y++){temp=lunarYearDays(y);offset-=temp;}
+  if(offset<0){offset+=temp;y--;}
+  const ly=y, leap=leapMonth(y); let isLeap=false, m=1;
+  for(;m<13&&offset>0;m++){
+    if(leap>0&&m===leap+1&&!isLeap){m--;isLeap=true;temp=leapDays(y);}
+    else temp=monthDays(y,m);
+    if(isLeap&&m===leap+1)isLeap=false;
+    offset-=temp;
+  }
+  if(offset===0&&leap>0&&m===leap+1){if(isLeap)isLeap=false;else{isLeap=true;m--;}}
+  if(offset<0){offset+=temp;m--;}
+  return {year:ly,month:m,day:offset+1,leap:isLeap};
+}
+const LMON=["正","二","三","四","五","六","七","八","九","十","冬","腊"];
+function lunarDayName(d){const a=["初","十","廿","三"],b=["一","二","三","四","五","六","七","八","九","十"];
+  if(d===10)return"初十";if(d===20)return"二十";if(d===30)return"三十";return a[Math.floor(d/10)]+b[d%10-1];}
+/* 干支：年柱立春(2/4)为界，月柱节气近似，日柱以2000-01-01戊午(index54)推算 */
+const JIE=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function gzYear(y,m,d){let yy=y; if(m<2||(m===2&&d<4))yy--; const i=((yy-4)%60+60)%60; return {stem:i%10,branch:i%12,year:yy};}
+function gzMonth(y,m,d){
+  let branch=0; for(const [jm,jd,jb] of JIE){ if(m>jm||(m===jm&&d>=jd)) branch=jb; }
+  if(m===1&&d<6) branch=0;
+  const ys=gzYear(y,m,d).stem;
+  const yinStem=[2,4,6,8,0][ys%5];
+  const offset=((branch-2)%12+12)%12;
+  return {stem:(yinStem+offset)%10,branch};
+}
+function gzDay(y,m,d){
+  const diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);
+  const i=((54+diff)%60+60)%60; return {stem:i%10,branch:i%12,index:i};
+}
+function gzName(g){return TG[g.stem]+DZ[g.branch];}
+/* 宜忌：按日干支确定性生成 */
+const YI_POOL=["祭祀","祈福","出行","签约","开业","乔迁","结婚","安床","纳财","会友","求医","动土","订婚","开市","入宅","理发"];
+const JI_POOL=["动土","安葬","破土","开仓","远行","争讼","嫁娶","入宅","开业","签约","出行","安床"];
+function seededRand(seed){let s=seed>>>0;return function(){s=(s*1103515245+12345)>>>0;return s/4294967296;};}
+function dayYiJi(y,m,d){
+  const g=gzDay(y,m,d), rnd=seededRand(y*372+m*31+d+g.index*7);
+  const pick=(pool,n,exclude)=>{const a=pool.filter(x=>!exclude.includes(x));const out=[];
+    while(out.length<n&&a.length){out.push(a.splice(Math.floor(rnd()*a.length),1)[0]);}return out;};
+  const yi=pick(YI_POOL,5,[]);
+  const conflict={"结婚":"嫁娶","开业":"开业","出行":"远行","乔迁":"入宅","入宅":"乔迁"};
+  const ji=pick(JI_POOL,4,[...yi,...yi.map(x=>conflict[x]).filter(Boolean)]);
+  return {yi,ji};
+}
+/* 黄历渲染 */
+function renderHuangli(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+  const lu=solar2lunar(now), gy=gzYear(y,m,d), gm=gzMonth(y,m,d), gd=gzDay(y,m,d), yj=dayYiJi(y,m,d);
+  const week="日一二三四五六"[now.getDay()];
+  document.getElementById("huangli").innerHTML=
+    `<div class="hl-top"><div class="hl-date">${y}年${m}月${d}日 星期${week}</div>
+     <div class="hl-lunar">农历${lu.leap?"闰":""}${LMON[lu.month-1]}月${lunarDayName(lu.day)} · ${ZODIAC[gy.branch]}年</div>
+     <div class="hl-gz">${gzName(gy)}年 ${gzName(gm)}月 ${gzName(gd)}日</div></div>
+     <div class="hl-yj"><div class="hl-yi"><b>宜</b><span>${yj.yi.join(" · ")}</span></div>
+     <div class="hl-ji"><b>忌</b><span>${yj.ji.join(" · ")}</span></div></div>
+     <p class="note">黄历宜忌仅供参考，重要事项请结合个人八字择日。</p>`;
+}
+/* 每日生肖运势 */
+const COLORS=["朱红","金黄","米白","墨绿","湖蓝","藕粉","咖色","银灰","紫色","橙色"];
+const TIPS=["贵人运佳，适合主动联系老朋友。","财运有小惊喜，留意意外之财。","感情升温，适合表达心意。","工作宜稳扎稳打，忌冲动决策。","健康运不错，适合运动出汗。","偏财运旺，可小试手气，勿贪。","人际和谐，合作之事容易谈成。","宜整理财务，清理不必要开支。","灵感涌现，适合学习新技能。","出门遇贵人，适合外出办事。","情绪平稳，适合处理积压事务。","桃花运旺，单身者留意身边人。"];
+function zodiacFortune(zi,date){
+  const seed=date.getFullYear()*372+(date.getMonth()+1)*31+date.getDate()+zi*101;
+  const rnd=seededRand(seed);
+  const star=()=>3+Math.floor(rnd()*3);
+  return {wealth:star(),love:star(),health:star(),
+    color:COLORS[Math.floor(rnd()*COLORS.length)],
+    num:1+Math.floor(rnd()*9), tip:TIPS[Math.floor(rnd()*TIPS.length)]};
+}
+function stars(n){return "★".repeat(n)+"☆".repeat(5-n);}
+let curZodiac=null;
+function renderZodiac(){
+  const grid=document.getElementById("zgrid");
+  grid.innerHTML=ZODIAC.map((z,i)=>`<button class="zbtn" id="zb${i}" onclick="showZodiac(${i})">${ZICON[i]}<span>属${z}</span></button>`).join("");
+  const gy=gzYear(new Date().getFullYear(),new Date().getMonth()+1,new Date().getDate());
+  showZodiac(gy.branch);
+}
+function showZodiac(i){
+  curZodiac=i;
+  document.querySelectorAll(".zbtn").forEach((b,j)=>b.classList.toggle("on",j===i));
+  const f=zodiacFortune(i,new Date());
+  document.getElementById("zodiacOut").innerHTML=
+    `<h3 style="color:#a31f1f;letter-spacing:2px">属${ZODIAC[i]}今日运势</h3>
+     <div class="zrows">
+       <div>财运 <span class="stars">${stars(f.wealth)}</span></div>
+       <div>感情 <span class="stars">${stars(f.love)}</span></div>
+       <div>健康 <span class="stars">${stars(f.health)}</span></div>
+     </div>
+     <p>幸运色：<b>${f.color}</b>　幸运数字：<b>${f.num}</b></p>
+     <p>${f.tip}</p>
+     <p class="note">每日运势仅供娱乐参考；想看全年走势，可订购 <a href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">2027 年度运势报告（$15）</a>。</p>`;
+}
+/* 免费八字简批 */
+const WX=["木","木","火","火","土","土","金","金","水","水"];
+const WX_DESC={
+ "木":"日主属木，如大树向阳：仁慈上进、有规划，适合靠专业与口碑积累。财运宜细水长流，忌急功近利；事业上适合教育、文化、健康、木材园艺相关领域。",
+ "火":"日主属火，如灯火照人：热情主动、感染力强，适合销售、传媒、餐饮、美容等需要人气的行业。财运来得快也要守得住，忌冲动投资。",
+ "土":"日主属土，如大地载物：稳重守信、重积累，适合地产、建筑、农业、仓储与一切靠信誉吃饭的生意。财运靠储蓄置业，晚发而持久。",
+ "金":"日主属金，如刀剑锋芒：果断讲义气、执行力强，适合金融、五金机械、医疗器械、珠宝首饰等领域。财运靠专业技能，合伙之事账目要清。",
+ "水":"日主属水，如江河灵动：聪明善变、适应力强，适合贸易、物流、旅游、咨询等流动性行业。财运多来自人脉与信息，忌贪多嚼不烂。"};
+function freeBazi(){
+  const v=document.getElementById("b_date").value;
+  const out=document.getElementById("baziOut");
+  if(!v){out.innerHTML='<p class="note">请先选择出生日期。</p>';return;}
+  const [y,m,d]=v.split("-").map(Number);
+  const gy=gzYear(y,m,d), gm=gzMonth(y,m,d), gd=gzDay(y,m,d);
+  const wx=WX[gd.stem], gender=document.getElementById("b_gender").value;
+  out.innerHTML=
+    `<div class="bazi-pillars">
+       <div><span>年柱</span><b>${gzName(gy)}</b></div>
+       <div><span>月柱</span><b>${gzName(gm)}</b></div>
+       <div><span>日柱</span><b>${gzName(gd)}</b></div>
+     </div>
+     <p>您是${gender==="女"?"女士":"先生"}，生肖属${ZODIAC[gy.branch]}，日主为「${TG[gd.stem]}${wx}」。</p>
+     <p>${WX_DESC[wx]}</p>
+     <p>以上是三柱简批（年柱以立春为界、月柱按节气近似，未含出生时辰）。完整的性格、财运、婚姻、健康与十年大运分析，需要结合时柱详细推演。</p>
+     <p style="text-align:center;margin-top:14px"><a class="btn" href="javascript:void(0)" onclick="openOrder('八字详批报告','$19')">订购八字详批完整报告 $19</a></p>`;
+}
+/* 吉日查询 */
+function queryJiri(){
+  const ev=document.getElementById("j_event").value;
+  const mv=document.getElementById("j_month").value;
+  const out=document.getElementById("jiriOut");
+  if(!mv){out.innerHTML='<p class="note">请先选择月份。</p>';return;}
+  const [y,m]=mv.split("-").map(Number);
+  const days=new Date(y,m,0).getDate(), res=[];
+  for(let d=1;d<=days;d++){
+    const yj=dayYiJi(y,m,d);
+    if(yj.yi.includes(ev)&&!yj.ji.includes(ev)){
+      const date=new Date(y,m-1,d), lu=solar2lunar(date);
+      res.push({d,week:"日一二三四五六"[date.getDay()],
+        lunar:`农历${lu.leap?"闰":""}${LMON[lu.month-1]}月${lunarDayName(lu.day)}`,
+        gz:gzName(gzDay(y,m,d))});
+    }
+  }
+  if(!res.length){out.innerHTML=`<p>${y}年${m}月黄历中暂无特别适合「${ev}」的日子，可换个月份再查，或咨询我们结合八字择日。</p>`;}
+  else out.innerHTML=`<p>${y}年${m}月适合「${ev}」的吉日共 ${res.length} 天：</p>
+    <div class="jgrid">${res.map(r=>`<div class="jday"><b>${m}月${r.d}日</b><span>星期${r.week} · ${r.gz}日</span><span>${r.lunar}</span></div>`).join("")}</div>`;
+  out.innerHTML+=`<p class="note">吉日仅供参考，结婚、开业等大事建议结合双方/本人八字择日。相关推荐：
+    <a href="javascript:void(0)" onclick="openOrder('招财进宝祈福包','$15')">招财进宝祈福包（$15）</a> ·
+    <a href="javascript:void(0)" onclick="openOrder('2027 年度运势','$15')">2027 年度运势报告（$15）</a></p>`;
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  renderHuangli(); renderZodiac();
+  const now=new Date();
+  document.getElementById("j_month").value=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0");
+});
 </script>
 </body>
 </html>
