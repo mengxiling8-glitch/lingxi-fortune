@@ -100,6 +100,17 @@
   #lb-close{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:2px solid #d4af37;background:#a31f1f;color:#fff;font-size:28px;line-height:1;cursor:pointer;z-index:101}
   .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:2px solid #d4af37;background:rgba(163,31,31,.85);color:#fff;font-size:22px;cursor:pointer;z-index:101}
   #lb-prev{left:10px}#lb-next{right:10px}
+
+  .promo{max-width:1100px;margin:22px auto 0;padding:0 14px}
+  .promo-in{position:relative;border:2px solid #d4af37;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(163,31,31,.25);background:#f7f0e1 url('banner.jpg') center/cover no-repeat;min-height:340px;display:flex;align-items:center;justify-content:center}
+  .promo-txt{position:relative;text-align:center;background:rgba(247,240,225,.78);border:1px solid rgba(212,175,55,.7);border-radius:14px;padding:26px 30px;margin:26px 14px;max-width:640px;box-shadow:0 4px 18px rgba(120,80,20,.18)}
+  .promo-txt h2{color:#a31f1f;font-size:40px;font-weight:900;letter-spacing:6px;margin:0 0 10px;line-height:1.25}
+  .promo-txt p{color:#1a1a1a;font-size:17px;font-weight:700;letter-spacing:2px;margin:0 0 20px;line-height:1.7}
+  .promo-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .promo-btns a{display:inline-block;font-weight:900;letter-spacing:3px;padding:14px 34px;border-radius:30px;text-decoration:none;font-size:17px}
+  .promo-btns .pb1{background:#a31f1f;color:#f7e8c8;box-shadow:0 4px 14px rgba(163,31,31,.4)}
+  .promo-btns .pb2{background:#d4af37;color:#1a1a1a;box-shadow:0 4px 14px rgba(160,120,20,.4)}
+  @media(max-width:560px){.promo-in{min-height:300px}.promo-txt{padding:20px 16px;margin:18px 10px}.promo-txt h2{font-size:28px;letter-spacing:3px}.promo-txt p{font-size:15px}.promo-btns a{padding:12px 22px;font-size:15px;letter-spacing:2px}}
 </style>
 </head>
 <body>
@@ -113,6 +124,16 @@
 <nav>
   <a href="#huangli-sec">黄历</a><a href="#zodiac-sec">每日运势</a><a href="#free-sec">免费简批</a><a href="#reports-sec">命理报告</a><a href="#mascot-sec">吉祥物</a><a href="#knowledge-sec">知识专栏</a>
 </nav>
+<div class="promo"><div class="promo-in" role="img" aria-label="福星堂转运吉祥物：锦鲤、福牌、红包与金元宝">
+  <div class="promo-txt">
+    <h2>2027 转运正当时</h2>
+    <p>紫微详批 · 化太岁 · 招财祈福<br>专业排盘，24 小时交付到您手机</p>
+    <div class="promo-btns">
+      <a class="pb1" href="#reports-sec">立即测算</a>
+      <a class="pb2" href="#mascot-sec">请吉祥物回家</a>
+    </div>
+  </div>
+</div></div>
 <div class="hook">
   <p>先免费测一测您的性格与财运，再决定要不要详批</p>
   <a class="big" href="#free-sec">免费八字简批</a>
